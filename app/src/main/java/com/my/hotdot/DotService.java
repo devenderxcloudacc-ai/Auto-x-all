@@ -45,7 +45,7 @@ public class DotService extends Service {
         if (dot == null && Settings.canDrawOverlays(this)) {
             GradientDrawable g = new GradientDrawable();
             g.setShape(GradientDrawable.OVAL);
-            g.setColor(0xFF00E676);
+            g.setColor(0xFFFFFFFF);
             dot = new View(this);
             dot.setBackground(g);
             int size = (int) (8 * getResources().getDisplayMetrics().density);
@@ -56,7 +56,7 @@ public class DotService extends Service {
                     PixelFormat.TRANSLUCENT);
             p.gravity = Gravity.TOP | Gravity.END;
             p.x = size * 14;
-            p.y = size;
+            p.y = (int) (size * 1.75);
             getSystemService(WindowManager.class).addView(dot, p);
         }
         NotificationManager n = getSystemService(NotificationManager.class);
